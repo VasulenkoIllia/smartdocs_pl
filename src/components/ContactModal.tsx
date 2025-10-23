@@ -7,10 +7,9 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Card, CardContent } from "@/components/ui/card"
 import { Phone, Envelope, Building, User, CheckCircle, Shield } from "@phosphor-icons/react"
 import { toast } from "sonner"
-import { motion, AnimatePresence } from "framer-motion"
-import { OwlMascot } from "@/components"
+import { motion } from "framer-motion"
 import { useTranslation } from "@/hooks/useTranslation"
-
+import { OwlMascot } from "@/components"
 interface ContactModalProps {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -79,11 +78,7 @@ export default function ContactModal({ open, onOpenChange, defaultService = "", 
     setIsSubmitting(true)
     
     try {
-      // Simulate API call
       await new Promise(resolve => setTimeout(resolve, 1500))
-      
-      // Here you would normally send the data to your API endpoint
-      console.log("Submitting form data:", { ...formData, service: defaultService })
       
       setIsSubmitted(true)
       toast.success(t('contact.success.toast'))
@@ -151,8 +146,8 @@ export default function ContactModal({ open, onOpenChange, defaultService = "", 
         
         <DialogHeader className="mb-4">
           <DialogTitle className="text-lg sm:text-xl font-bold text-foreground 
-                                 flex items-center justify-center text-center">
-            <OwlMascot variant="loader" size="sm" className="mr-2 flex-shrink-0" />
+                                 flex items-center justify-center text-center gap-3">
+            <OwlMascot size="sm" animated className="drop-shadow-md" />
             <span className="truncate">{defaultService || t('contact.title')}</span>
           </DialogTitle>
           <DialogDescription className="text-xs sm:text-sm text-muted-foreground text-center">
@@ -293,12 +288,12 @@ export default function ContactModal({ open, onOpenChange, defaultService = "", 
                     disabled={isSubmitting || !agreedToPrivacy}
                   >
                     {isSubmitting ? (
-                      <motion.div 
-                        className="flex items-center justify-center"
+                      <motion.div
+                        className="flex items-center justify-center gap-2"
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                       >
-                        <OwlMascot variant="loader" size="sm" className="mr-2" />
+                        <OwlMascot size="xs" animated />
                         <span>{t('contact.submitting')}</span>
                       </motion.div>
                     ) : (

@@ -322,21 +322,10 @@
     animation: float-gentle 3s ease-in-out infinite;
   }
   
-  @keyframes sparkle {
-    0%, 100% { opacity: 0; transform: scale(0); }
-    50% { opacity: 1; transform: scale(1); }
-  }
-  
-  .owl-container:hover .owl-sparkle {
-    animation: sparkle 1.5s ease infinite;
-  }
-  
-
   /* GPU acceleration for smooth animations */
   .parallax-element,
   .float-gentle,
   .animate-spin,
-  .owl-mascot,
   .scroll-to-top {
     will-change: transform;
     transform: translateZ(0);

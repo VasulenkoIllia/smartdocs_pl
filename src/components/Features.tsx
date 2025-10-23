@@ -1,53 +1,55 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { 
-  Printer, 
-  Receipt, 
-  ChartBar, 
-  Plug, 
-  Shield, 
-  Clock 
-} from "@phosphor-icons/react"
+import {
+  FileText,
+  Scan,
+  Database,
+  Zap,
+  Shield,
+  Clock
+} from "lucide-react"
 import { motion } from "framer-motion"
 import { useInView } from "@/hooks/useInView"
-import { OwlMascot, ParallaxBackground, FloatingElements } from "@/components"
-import { useTranslation } from "@/hooks/useTranslation"
+import { ParallaxBackground, FloatingElements, OwlMascot } from "@/components"
 import { memo } from "react"
 
-const Features = memo(function Features() {
+interface FeaturesProps {
+  onContactClick: (service: string) => void
+}
+
+const Features = memo(function Features({ onContactClick }: FeaturesProps) {
   const [ref, isInView] = useInView({ threshold: 0.1 })
-  const { t } = useTranslation()
 
   const features = [
     {
-      icon: <Receipt size={28} />,
-      title: t('features.sales.title'),
-      description: t('features.sales.desc')
+      icon: <Scan size={28} />,
+      title: "OCR розпізнавання",
+      description: "Автоматичне розпізнавання тексту з PDF та сканованих документів з високою точністю"
     },
     {
-      icon: <ChartBar size={28} />,
-      title: t('features.reports.title'),
-      description: t('features.reports.desc')
+      icon: <Database size={28} />,
+      title: "Інтеграція з 1С та BAS",
+      description: "Безпосереднє завантаження документів у вашу інформаційну базу без додаткових налаштувань"
     },
     {
-      icon: <Plug size={28} />,
-      title: t('features.status.title'),
-      description: t('features.status.desc')
+      icon: <Zap size={28} />,
+      title: "Автоматичний підбір даних",
+      description: "Система автоматично знаходить контрагентів, номенклатуру та ставки ПДВ у вашій базі"
     },
     {
       icon: <Shield size={28} />,
-      title: t('features.errors.title'),
-      description: t('features.errors.desc')
+      title: "Перевірка даних",
+      description: "Валідація документів та мінімізація помилок при внесенні первинних документів"
     },
     {
-      icon: <Printer size={28} />,
-      title: t('features.config.title'),
-      description: t('features.config.desc')
+      icon: <FileText size={28} />,
+      title: "Підтримка форматів",
+      description: "Працює з накладними, актами, рахунками-фактурами та іншими бухгалтерськими документами"
     },
     {
       icon: <Clock size={28} />,
-      title: t('features.backup.title'),
-      description: t('features.backup.desc')
+      title: "Економія часу",
+      description: "До 80% економії часу бухгалтера на внесенні документів в облікову систему"
     }
   ]
 
@@ -56,13 +58,13 @@ const Features = memo(function Features() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.15,
+        staggerChildren: 0.1,
         delayChildren: 0.2
       }
     }
   }
 
-  const headerVariants = {
+  const itemVariants = {
     hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
@@ -74,230 +76,135 @@ const Features = memo(function Features() {
     }
   }
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.95 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut"
-      }
-    }
-  }
-
-  const hoverVariants = {
-    hover: {
-      scale: 1.03,
-      y: -4,
-      transition: { 
-        duration: 0.3,
-        ease: "easeOut"
-      }
-    },
-    tap: {
-      scale: 0.98,
-      transition: { 
-        duration: 0.1
-      }
-    }
-  }
-
   return (
-    <section id="features" className="py-12 sm:py-16 md:py-20 bg-gradient-to-br from-secondary/10 via-background to-primary/5 relative overflow-hidden" ref={ref}>
-      {/* Enhanced Parallax Background Elements */}
-      <ParallaxBackground variant="subtle" />
-      <FloatingElements density="medium" theme="business" />
-      
-      {/* Enhanced decorative elements */}
-      <div className="absolute inset-0 pointer-events-none opacity-5">
-        <div className="absolute top-20 left-20 w-40 h-40 border border-primary rounded-2xl rotate-12"></div>
-        <div className="absolute bottom-32 right-16 w-32 h-32 border border-accent rounded-lg -rotate-6"></div>
-        <div className="absolute top-1/2 left-10 w-20 h-20 border border-primary/40 rotate-45"></div>
-      </div>
-      
-      {/* Enhanced decorative floating owls */}
-      <div className="absolute inset-0 pointer-events-none hidden lg:block">
-        <motion.div
-          className="absolute top-20 right-10 opacity-15"
-          animate={{
-            y: [-10, 10, -10],
-            rotate: [-5, 5, -5],
-            x: [-5, 5, -5]
-          }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        >
-          <OwlMascot variant="tech" 
-            size="sm" 
-            animated={true} 
-          />
-        </motion.div>
-        
-        <motion.div
-          className="absolute bottom-32 left-10 opacity-12"
-          animate={{
-            y: [10, -10, 10],
-            rotate: [3, -3, 3],
-            scale: [0.9, 1.1, 0.9]
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2
-          }}
-        >
-          <OwlMascot variant="analyst" 
-            size="xs" 
-            animated={false} 
-          />
-        </motion.div>
-        
-        {/* Additional floating documents */}
-        <motion.div
-          className="absolute top-1/3 right-1/4 w-8 h-10 bg-white/10 border border-primary/20 rounded-sm"
-          animate={{
-            y: [-5, 5, -5],
-            rotate: [-10, 10, -10],
-            opacity: [0.1, 0.3, 0.1]
-          }}
-          transition={{
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 1
-          }}
-        />
-      </div>
+    <section id="features" ref={ref} className="py-16 md:py-24 relative overflow-hidden">
+      <ParallaxBackground variant="minimal" />
+      <FloatingElements density="minimal" theme="docs" />
 
       <div className="container mx-auto px-4 relative z-10">
         <motion.div 
-          className="text-center mb-12 sm:mb-16 md:mb-20"
-          variants={headerVariants}
-          initial="hidden"
-          animate={isInView ? "visible" : "hidden"}
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
         >
-          <motion.div 
-            className="inline-block mb-4"
-            initial={{ scale: 0.9, opacity: 0 }}
-            animate={isInView ? { scale: 1, opacity: 1 } : { scale: 0.9, opacity: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <span className="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium">
-              💡 Ключові переваги
-            </span>
-          </motion.div>
-          
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-foreground mb-6 leading-tight">
-            <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              {t('features.title')}
-            </span>
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+            Як працює автоматичне розпізнавання накладних
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed px-4">
-            {t('features.subtitle')}
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            Від скану до документа в базі за 1 хвилину. Автоматично підтягуються: контрагенти, товари/послуги, ставки ПДВ.
           </p>
         </motion.div>
 
-        {/* Enhanced Mobile-First Grid Layout */}
-        <motion.div 
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 max-w-7xl mx-auto"
+        <motion.div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
           {features.map((feature, index) => (
-            <motion.div
-              key={index}
-              variants={cardVariants}
-              whileHover="hover"
-              whileTap="tap"
-            >
-              <Card className="feature-card h-full border-2 border-border/30 hover:border-primary/30 
-                              shadow-md hover:shadow-xl transition-all duration-500 
-                              bg-gradient-to-br from-background/90 to-background/70 backdrop-blur-md
-                              flex flex-col items-center text-center p-6 sm:p-8
-                              min-h-[300px] sm:min-h-[340px] group
-                              relative overflow-hidden">
-                
-                {/* Card background effect */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-accent/5 opacity-0 
-                              group-hover:opacity-100 transition-opacity duration-500"></div>
-                
-                <CardContent className="p-0 flex flex-col items-center text-center h-full justify-between relative z-10">
-                  
-                  {/* Enhanced Icon Section */}
-                  <div className="flex justify-center mb-6">
-                    <motion.div 
-                      className="w-20 h-20 sm:w-24 sm:h-24 bg-gradient-to-br from-primary/15 to-accent/10 
-                               rounded-3xl flex items-center justify-center text-primary
-                               hover:from-primary/25 hover:to-accent/15 transition-all duration-500
-                               shadow-lg hover:shadow-xl group-hover:scale-110"
-                      variants={hoverVariants}
-                    >
-                      <motion.div
-                        whileHover={{ scale: 1.1, rotate: 5 }}
-                        transition={{ type: "spring", stiffness: 300 }}
-                      >
-                        {feature.icon}
-                      </motion.div>
-                    </motion.div>
+            <motion.div key={index} variants={itemVariants}>
+              <Card className="h-full hover:shadow-lg transition-shadow duration-300 border-0 bg-card/50 backdrop-blur-sm">
+                <CardContent className="p-6">
+                  <div className="flex items-center mb-4">
+                    <div className="p-3 bg-primary/10 rounded-lg text-primary mr-4">
+                      {feature.icon}
+                    </div>
+                    <h3 className="text-lg font-semibold">{feature.title}</h3>
                   </div>
-                  
-                  {/* Enhanced Content Section */}
-                  <div className="flex-1 flex flex-col justify-center items-center text-center">
-                    <h3 className="text-lg sm:text-xl font-bold text-foreground mb-4 
-                                  text-center leading-tight group-hover:text-primary transition-colors duration-300">
-                      {feature.title}
-                    </h3>
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed 
-                                text-center max-w-sm group-hover:text-foreground/80 transition-colors duration-300">
-                      {feature.description}
-                    </p>
-                  </div>
-                  
-                  {/* Subtle animation indicator */}
-                  <motion.div 
-                    className="absolute bottom-4 left-1/2 transform -translate-x-1/2 w-8 h-1 
-                             bg-gradient-to-r from-primary to-accent rounded-full opacity-0 
-                             group-hover:opacity-100 transition-opacity duration-500"
-                    initial={{ width: 0 }}
-                    whileHover={{ width: "2rem" }}
-                    transition={{ duration: 0.3 }}
-                  />
+                  <p className="text-muted-foreground leading-relaxed">
+                    {feature.description}
+                  </p>
                 </CardContent>
               </Card>
             </motion.div>
           ))}
         </motion.div>
-        
-        {/* Call-to-action section */}
-        <motion.div 
-          className="text-center mt-16"
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{ duration: 0.8, delay: 1 }}
+
+        {/* How it works section */}
+        <motion.div
+          className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center"
+          initial={{ opacity: 0, y: 40 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.4 }}
         >
-          <p className="text-lg text-muted-foreground mb-6">
-            Готові автоматизувати обробку документів?
-          </p>
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <Button 
-              variant="outline" 
-              size="lg" 
-              className="px-8 py-4 text-lg font-semibold border-primary/30 hover:border-primary 
-                       hover:bg-primary/5 transition-all duration-300"
+          <div>
+            <h3 className="text-2xl md:text-3xl font-bold mb-6">
+              Чому обирають наш продукт для 1С та BAS
+            </h3>
+            <div className="space-y-4">
+              <div className="flex items-start">
+                <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center text-white text-sm font-bold mr-3 mt-0.5">1</div>
+                <div>
+                  <h4 className="font-semibold mb-1">Завантажте PDF або скан прихідної накладної</h4>
+                  <p className="text-muted-foreground text-sm">Підтримуються всі популярні формати документів</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center text-white text-sm font-bold mr-3 mt-0.5">2</div>
+                <div>
+                  <h4 className="font-semibold mb-1">Система розпізнає дані (OCR)</h4>
+                  <p className="text-muted-foreground text-sm">Автоматичне визначення всіх ключових полів документа</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center text-white text-sm font-bold mr-3 mt-0.5">3</div>
+                <div>
+                  <h4 className="font-semibold mb-1">Автоматично підтягуються дані з бази</h4>
+                  <p className="text-muted-foreground text-sm">Контрагенти, номенклатура і ставки ПДВ</p>
+                </div>
+              </div>
+              <div className="flex items-start">
+                <div className="w-6 h-6 bg-primary rounded-full flex items-center justify-center text-white text-sm font-bold mr-3 mt-0.5">4</div>
+                <div>
+                  <h4 className="font-semibold mb-1">Документ одразу в вашій базі</h4>
+                  <p className="text-muted-foreground text-sm">Готовий документ у 1С або BAS без ручного вводу</p>
+                </div>
+              </div>
+            </div>
+            <Button
+              size="lg"
+              className="mt-6"
+              onClick={() => onContactClick('Отримати демо')}
             >
-              Дізнатися більше ↓
+              Подивитися демо
             </Button>
-          </motion.div>
+          </div>
+
+          <div className="flex justify-center">
+            <div className="relative w-full max-w-sm rounded-3xl border border-border/40 bg-card/80 p-6 shadow-xl">
+              <div className="absolute -top-12 right-4 h-24 w-24 rounded-full bg-primary/20 blur-3xl" />
+              <div className="absolute -bottom-16 left-0 h-28 w-28 rounded-full bg-accent/20 blur-3xl" />
+
+              <div className="relative flex flex-col items-center gap-5">
+                <OwlMascot size="lg" animated showDocuments className="drop-shadow-xl" />
+
+                <div className="space-y-3 text-center">
+                  <p className="text-sm uppercase tracking-[0.2em] text-muted-foreground">
+                    SmartDocs Flow
+                  </p>
+                  <p className="text-xl font-semibold text-foreground">
+                    Від скану до готового документа у BAS чи 1С за 60 секунд.
+                  </p>
+                </div>
+
+                <div className="space-y-3 text-sm text-muted-foreground">
+                  <div className="flex items-start gap-2">
+                    <span className="mt-1 h-2 w-2 flex-shrink-0 rounded-full bg-primary" />
+                    <p>Розпізнавання PDF та сканів з автоматичним визначенням полів.</p>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="mt-1 h-2 w-2 flex-shrink-0 rounded-full bg-primary" />
+                    <p>Підбір контрагентів, номенклатури та ставок ПДВ з вашої бази.</p>
+                  </div>
+                  <div className="flex items-start gap-2">
+                    <span className="mt-1 h-2 w-2 flex-shrink-0 rounded-full bg-primary" />
+                    <p>Перевірка відповідностей та формування проводок без ручного вводу.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

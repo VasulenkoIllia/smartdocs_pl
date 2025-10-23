@@ -1,0 +1,387 @@
+.smart-owl {
+  position: relative;
+  display: inline-flex;
+  overflow: visible;
+  z-index: 5;
+}
+
+.smart-owl svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.smart-owl .owl-figure {
+  transform-origin: 100px 100px;
+  animation: smart-owl-float 7s ease-in-out infinite;
+  transition: filter 0.4s ease;
+}
+
+.smart-owl svg:hover .owl-figure {
+  filter: drop-shadow(0 12px 18px rgba(74, 115, 202, 0.25));
+}
+
+.smart-owl .shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: smart-owl-shadowPulse 7s ease-in-out infinite;
+}
+
+.smart-owl .wing {
+  transform-box: fill-box;
+  transform-origin: 50% 20%;
+  animation: smart-owl-wingFlap 5.8s ease-in-out infinite;
+}
+
+.smart-owl .wing-right {
+  animation-delay: -2.9s;
+}
+
+.smart-owl .wing-shape.wave {
+  transform-box: fill-box;
+  transform-origin: 50% 20%;
+  animation: smart-owl-wingWave 11s ease-in-out infinite;
+}
+
+.smart-owl .ear-left {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: smart-owl-earTiltLeft 6.5s ease-in-out infinite;
+}
+
+.smart-owl .ear-right {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: smart-owl-earTiltRight 6.5s ease-in-out infinite;
+}
+
+.smart-owl .eye {
+  transform-box: fill-box;
+  transform-origin: center 55%;
+  animation: smart-owl-blink 8s ease-in-out infinite;
+}
+
+.smart-owl .eye-right {
+  animation-delay: -4s;
+}
+
+.smart-owl svg:hover .eye {
+  animation: smart-owl-hoverBlink 6s ease-in-out infinite;
+}
+
+.smart-owl svg:hover .eye circle:nth-of-type(2) {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: smart-owl-irisFocus 6s ease-in-out infinite;
+}
+
+.smart-owl svg:hover .eye circle:nth-of-type(3) {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: smart-owl-highlightShift 6s ease-in-out infinite;
+}
+
+.smart-owl .beak {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: smart-owl-beakPulse 7.4s ease-in-out infinite;
+}
+
+.smart-owl .documents {
+  transform-box: fill-box;
+  transform-origin: 100px 100px;
+}
+
+.smart-owl .doc {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 6px 12px rgba(53, 82, 155, 0.25));
+}
+
+.smart-owl .doc-1 {
+  animation: smart-owl-docOrbit1 12s ease-in-out infinite;
+}
+
+.smart-owl .doc-2 {
+  animation: smart-owl-docOrbit2 14s ease-in-out infinite;
+}
+
+.smart-owl .doc-3 {
+  animation: smart-owl-docOrbit3 11s ease-in-out infinite;
+}
+
+.smart-owl .doc-4 {
+  animation: smart-owl-docOrbit4 12.8s ease-in-out infinite;
+}
+
+.smart-owl .doc-glow {
+  transform-box: fill-box;
+  transform-origin: center;
+  --pulse-duration: 5.4s;
+  --pulse-delay: 0s;
+  --color-duration: 8s;
+  --color-delay: 0s;
+  --pink-shift: -4s;
+}
+
+.smart-owl .doc-glow-1 {
+  --pulse-duration: 5.4s;
+  --pulse-delay: 0s;
+  --color-duration: 8s;
+  --color-delay: 0s;
+  --pink-shift: -4s;
+}
+
+.smart-owl .doc-glow-2 {
+  --pulse-duration: 6.2s;
+  --pulse-delay: -1.6s;
+  --color-duration: 9s;
+  --color-delay: -2s;
+  --pink-shift: -4.5s;
+}
+
+.smart-owl .doc-glow-3 {
+  --pulse-duration: 5s;
+  --pulse-delay: -2.6s;
+  --color-duration: 7.6s;
+  --color-delay: -3.4s;
+  --pink-shift: -3.8s;
+}
+
+.smart-owl .doc-glow-4 {
+  --pulse-duration: 5.6s;
+  --pulse-delay: -1.8s;
+  --color-duration: 8.6s;
+  --color-delay: -1.2s;
+  --pink-shift: -3.2s;
+}
+
+.smart-owl .doc-glow-blue {
+  animation-name: smart-owl-docGlowPulse, smart-owl-docGlowColorBlue;
+  animation-duration: var(--pulse-duration), var(--color-duration);
+  animation-delay: var(--pulse-delay), var(--color-delay);
+  animation-timing-function: ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+
+.smart-owl .doc-glow-pink {
+  animation-name: smart-owl-docGlowPulse, smart-owl-docGlowColorPink;
+  animation-duration: var(--pulse-duration), var(--color-duration);
+  animation-delay: var(--pulse-delay), calc(var(--color-delay) + var(--pink-shift));
+  animation-timing-function: ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+}
+
+.smart-owl .label {
+  transform-box: fill-box;
+  transform-origin: center;
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 7px;
+  font-weight: 600;
+  letter-spacing: 0.75px;
+  text-transform: uppercase;
+  fill: #ff6fae;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 0.18px;
+  paint-order: stroke fill;
+  pointer-events: none;
+  opacity: 0.95;
+  filter: drop-shadow(0 2px 4px rgba(26, 46, 88, 0.25));
+}
+
+.smart-owl .label-1,
+.smart-owl .label-2,
+.smart-owl .label-3,
+.smart-owl .label-4 {
+  animation-fill-mode: both;
+}
+
+.smart-owl .label-1 {
+  animation: smart-owl-labelOrbit1 12s ease-in-out infinite;
+}
+
+.smart-owl .label-2 {
+  animation: smart-owl-labelOrbit2 14s ease-in-out infinite;
+}
+
+.smart-owl .label-3 {
+  animation: smart-owl-labelOrbit3 11.5s ease-in-out infinite;
+}
+
+.smart-owl .label-4 {
+  animation: smart-owl-labelOrbit4 13.2s ease-in-out infinite;
+}
+
+.smart-owl .spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0.75;
+  animation: smart-owl-sparkDrift 6.2s ease-in-out infinite;
+}
+
+.smart-owl .spark-2 {
+  animation-duration: 7.1s;
+  animation-delay: -2.6s;
+}
+
+.smart-owl .spark-3 {
+  animation-duration: 5.5s;
+  animation-delay: -3.4s;
+}
+
+.smart-owl .spark-4 {
+  animation: smart-owl-sparkTwirl 8.4s ease-in-out infinite;
+  animation-delay: -1.8s;
+}
+
+.smart-owl .spark-5 {
+  animation: smart-owl-sparkTwirl 7.2s ease-in-out infinite;
+  animation-delay: -3.8s;
+}
+
+.smart-owl--static * {
+  animation: none !important;
+}
+
+.smart-owl--no-docs .documents,
+.smart-owl--no-docs .label,
+.smart-owl--no-docs .spark {
+  display: none !important;
+}
+
+@keyframes smart-owl-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes smart-owl-shadowPulse {
+  0%, 100% { transform: scaleX(1); opacity: 0.15; }
+  50% { transform: scaleX(0.9); opacity: 0.1; }
+}
+
+@keyframes smart-owl-wingFlap {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(4.5deg); }
+}
+
+@keyframes smart-owl-earTiltLeft {
+  0%, 100% { transform: rotate(10deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes smart-owl-earTiltRight {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(-2deg); }
+}
+
+@keyframes smart-owl-wingWave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  64% { transform: rotate(10deg); }
+  68% { transform: rotate(-6deg); }
+  72% { transform: rotate(8deg); }
+  76% { transform: rotate(-4deg); }
+  80% { transform: rotate(0deg); }
+}
+
+@keyframes smart-owl-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+
+@keyframes smart-owl-hoverBlink {
+  0%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.7); }
+  48% { transform: scaleY(1); }
+  92% { transform: scaleY(0.2); }
+}
+
+@keyframes smart-owl-irisFocus {
+  0%, 100% { transform: scale(1); }
+  45% { transform: scale(1.08); }
+  92% { transform: scale(1.15); }
+}
+
+@keyframes smart-owl-highlightShift {
+  0%, 100% { transform: translate(0, 0); }
+  45% { transform: translate(1px, 1px); }
+  92% { transform: translate(2px, 2px); }
+}
+
+@keyframes smart-owl-beakPulse {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1.5px); }
+}
+
+@keyframes smart-owl-docOrbit1 {
+  0%, 100% { transform: translate(58px, -64px) rotate(6deg); }
+  45% { transform: translate(64px, -56px) rotate(12deg); }
+  70% { transform: translate(60px, -68px) rotate(4deg); }
+}
+
+@keyframes smart-owl-docOrbit2 {
+  0%, 100% { transform: translate(-66px, -12px) rotate(-8deg); }
+  50% { transform: translate(-74px, 6px) rotate(-2deg); }
+}
+
+@keyframes smart-owl-docOrbit3 {
+  0%, 100% { transform: translate(54px, 40px) rotate(12deg); }
+  40% { transform: translate(60px, 48px) rotate(6deg); }
+  70% { transform: translate(50px, 36px) rotate(14deg); }
+}
+
+@keyframes smart-owl-docOrbit4 {
+  0%, 100% { transform: translate(-40px, 44px) rotate(-10deg); }
+  40% { transform: translate(-46px, 52px) rotate(-6deg); }
+  70% { transform: translate(-32px, 38px) rotate(-12deg); }
+}
+
+@keyframes smart-owl-docGlowPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.28); }
+}
+
+@keyframes smart-owl-docGlowColorBlue {
+  0%, 45% { opacity: 0.92; }
+  55%, 100% { opacity: 0.2; }
+}
+
+@keyframes smart-owl-docGlowColorPink {
+  0%, 45% { opacity: 0.25; }
+  55%, 100% { opacity: 0.95; }
+}
+
+@keyframes smart-owl-labelOrbit1 {
+  0%, 100% { transform: translate(66px, -70px) rotate(6deg); }
+  45% { transform: translate(60px, -76px) rotate(2deg); }
+  70% { transform: translate(70px, -64px) rotate(10deg); }
+}
+
+@keyframes smart-owl-labelOrbit2 {
+  0%, 100% { transform: translate(-72px, -12px) rotate(-12deg); }
+  50% { transform: translate(-62px, 4px) rotate(-4deg); }
+}
+
+@keyframes smart-owl-labelOrbit3 {
+  0%, 100% { transform: translate(58px, 46px) rotate(12deg); }
+  40% { transform: translate(68px, 56px) rotate(6deg); }
+  70% { transform: translate(52px, 38px) rotate(16deg); }
+}
+
+@keyframes smart-owl-labelOrbit4 {
+  0%, 100% { transform: translate(-38px, 60px) rotate(-6deg); }
+  42% { transform: translate(-46px, 54px) rotate(-2deg); }
+  75% { transform: translate(-30px, 68px) rotate(-10deg); }
+}
+
+@keyframes smart-owl-sparkDrift {
+  0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.7; }
+  45% { transform: translate(3px, -4px) scale(1.1) rotate(9deg); opacity: 1; }
+  70% { transform: translate(-2px, 3px) scale(0.95) rotate(-7deg); opacity: 0.75; }
+}
+
+@keyframes smart-owl-sparkTwirl {
+  0%, 100% { transform: rotate(0deg) translate(0, 0) scale(0.9); opacity: 0.65; }
+  35% { transform: rotate(25deg) translate(3px, -5px) scale(1.05); opacity: 0.95; }
+  65% { transform: rotate(-18deg) translate(-4px, 2px) scale(0.85); opacity: 0.7; }
+}

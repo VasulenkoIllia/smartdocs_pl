@@ -2,17 +2,16 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Separator } from "@/components/ui/separator"
 import { motion, AnimatePresence } from "framer-motion"
-import { useTranslation } from "@/hooks/useTranslation"
-import LanguageSwitcher from "./LanguageSwitcher"
+import { Menu, X } from "lucide-react"
 
 interface HeaderProps {
   onContactClick: (service: string) => void
-  onContactsClick?: () => void
+  onNavigateContacts?: () => void
+  onNavigateHome?: () => void
 }
 
-export default function Header({ onContactClick, onContactsClick }: HeaderProps) {
+export default function Header({ onContactClick, onNavigateContacts, onNavigateHome }: HeaderProps) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const { t } = useTranslation()
 
   const headerVariants = {
     hidden: { opacity: 0, y: -20 },
@@ -36,7 +35,6 @@ export default function Header({ onContactClick, onContactsClick }: HeaderProps)
   const menuItemVariants = {
     hover: {
       scale: 1.05,
-      color: "oklch(0.65 0.18 220)", // Using the accent color from our theme
       transition: { duration: 0.3, ease: "easeInOut" }
     },
     tap: {
@@ -57,16 +55,16 @@ export default function Header({ onContactClick, onContactsClick }: HeaderProps)
   }
 
   const mobileMenuVariants = {
-    hidden: { 
-      opacity: 0, 
+    hidden: {
+      opacity: 0,
       height: 0,
       transition: {
         duration: 0.3,
         ease: "easeInOut"
       }
     },
-    visible: { 
-      opacity: 1, 
+    visible: {
+      opacity: 1,
       height: "auto",
       transition: {
         duration: 0.3,
@@ -75,300 +73,167 @@ export default function Header({ onContactClick, onContactsClick }: HeaderProps)
     }
   }
 
-  const mobileItemVariants = {
-    hidden: { opacity: 0, x: -20 },
-    visible: (index: number) => ({
-      opacity: 1,
-      x: 0,
-      transition: {
-        delay: index * 0.1,
-        duration: 0.3,
-        ease: "easeOut"
-      }
-    })
-  }
-
-  const menuItems = [
-    { href: "#product", label: t('nav.product') },
-    { href: "#features", label: t('nav.features') },
-    { href: "#pricing", label: t('nav.pricing') },
-    { href: "#faq", label: t('nav.faq') },
-    { href: null, label: t('nav.contacts'), onClick: onContactsClick }
-  ]
-
-  // Функція для більш плавного скролу з оптимізованою анімацією
-  const handleSmoothScroll = (href: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    // Використовуємо уніфіковану бібліотеку smooth scroll замість власної реалізації
-    const elementId = href.replace('#', '');
-    
-    if (elementId === '' || elementId === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    
-    const element = document.getElementById(elementId);
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId)
     if (element) {
-      const rect = element.getBoundingClientRect();
-      const elementPosition = window.pageYOffset + rect.top;
-      const offsetPosition = elementPosition - 100; // Offset для фіксованого хедера
-      
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+      element.scrollIntoView({ behavior: 'smooth' })
     }
+    setIsMobileMenuOpen(false)
   }
 
   return (
     <motion.header 
-      className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border"
+      className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60"
       variants={headerVariants}
       initial="hidden"
       animate="visible"
     >
-      <div className="container mx-auto px-4 py-4">
-        <div className="flex items-center justify-between">
-          <motion.div 
-            className="flex items-center space-x-3 cursor-pointer"
+      <div className="container mx-auto px-4">
+        <div className="flex h-16 items-center justify-between">
+          {/* Logo */}
+          <motion.div
+            className="flex items-center space-x-2"
             variants={logoVariants}
             whileHover="hover"
+            onClick={onNavigateHome}
+            style={{ cursor: onNavigateHome ? 'pointer' : 'default' }}
           >
-            <div className="text-xl font-bold text-primary">
-              ModulSoft
+            <div className="flex items-center space-x-2">
+              <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                <span className="text-primary-foreground font-bold text-sm">SD</span>
+              </div>
+              <span className="font-bold text-xl">SmartDocs</span>
             </div>
           </motion.div>
-          
+
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center justify-center space-x-8 flex-1">
-            <div className="flex items-center space-x-8">
-              {menuItems.map((item, index) => (
-                item.href ? (
-                  <motion.a 
-                    key={index}
-                    href={item.href} 
-                    className="text-foreground font-medium cursor-pointer relative overflow-hidden flex items-center justify-center"
-                    variants={menuItemVariants}
-                    whileHover="hover"
-                    whileTap="tap"
-                    onClick={(e) => handleSmoothScroll(item.href, e)}
-                    style={{
-                      textDecoration: "none",
-                      background: "none",
-                      border: "none",
-                      outline: "none"
-                    }}
-                  >
-                    {item.label}
-                  </motion.a>
-                ) : (
-                  <motion.button
-                    key={index}
-                    onClick={item.onClick}
-                    className="text-foreground font-medium cursor-pointer relative overflow-hidden bg-transparent border-none outline-none flex items-center justify-center"
-                    variants={menuItemVariants}
-                    whileHover="hover"
-                    whileTap="tap"
-                    style={{
-                      background: "none",
-                      border: "none",
-                      outline: "none",
-                      textDecoration: "none"
-                    }}
-                  >
-                    {item.label}
-                  </motion.button>
-                )
-              ))}
-            </div>
+          <nav className="hidden md:flex items-center space-x-8">
+            <motion.button
+              variants={menuItemVariants}
+              whileHover="hover"
+              whileTap="tap"
+              onClick={() => scrollToSection('features')}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Можливості
+            </motion.button>
+            <motion.button
+              variants={menuItemVariants}
+              whileHover="hover"
+              whileTap="tap"
+              onClick={() => scrollToSection('pricing')}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Тарифи
+            </motion.button>
+            <motion.button
+              variants={menuItemVariants}
+              whileHover="hover"
+              whileTap="tap"
+              onClick={() => scrollToSection('faq')}
+              className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+            >
+              FAQ
+            </motion.button>
+            {onNavigateContacts && (
+              <motion.button
+                variants={menuItemVariants}
+                whileHover="hover"
+                whileTap="tap"
+                onClick={onNavigateContacts}
+                className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
+              >
+                Контакти
+              </motion.button>
+            )}
           </nav>
 
-          {/* Desktop Actions */}
+          {/* Desktop CTA Button */}
           <div className="hidden md:flex items-center space-x-4">
-            <LanguageSwitcher />
-            <motion.a 
-              href="tel:+380931776504" 
-              className="text-muted-foreground cursor-pointer hidden lg:block flex items-center justify-center"
-              whileHover={{ 
-                scale: 1.05, 
-                color: "oklch(0.65 0.18 220)",
-                transition: { duration: 0.3 } 
-              }}
-            >
-              +38 (093) 177-65-04
-            </motion.a>
             <motion.div
               variants={buttonVariants}
               whileHover="hover"
               whileTap="tap"
             >
-              <Button 
-                onClick={() => onContactClick(t('nav.call'))} 
-                variant="outline" 
+              <Button
+                onClick={() => onContactClick('Отримати демо')}
                 size="sm"
-                className="cursor-pointer hidden sm:flex items-center justify-center"
+                className="bg-primary hover:bg-primary/90"
               >
-                {t('nav.call')}
+                Отримати демо
               </Button>
             </motion.div>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="md:hidden flex items-center space-x-2">
-            <LanguageSwitcher />
-            <motion.button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2 cursor-pointer relative flex items-center justify-center"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-            <div className="w-6 h-6 flex flex-col justify-center space-y-1">
-              <motion.span
-                className="h-0.5 bg-foreground origin-center"
-                animate={{
-                  rotate: isMobileMenuOpen ? 45 : 0,
-                  y: isMobileMenuOpen ? 6 : 0,
-                  width: isMobileMenuOpen ? "100%" : "100%",
-                  backgroundColor: isMobileMenuOpen ? "oklch(0.65 0.18 220)" : undefined
-                }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-                whileHover={{ backgroundColor: "oklch(0.65 0.18 220)" }}
-              />
-              <motion.span
-                className="h-0.5 bg-foreground"
-                animate={{
-                  opacity: isMobileMenuOpen ? 0 : 1,
-                  scaleX: isMobileMenuOpen ? 0 : 1
-                }}
-                transition={{ duration: 0.2, ease: "easeInOut" }}
-                whileHover={{ backgroundColor: "oklch(0.65 0.18 220)", scaleX: 1.1 }}
-              />
-              <motion.span
-                className="h-0.5 bg-foreground origin-center"
-                animate={{
-                  rotate: isMobileMenuOpen ? -45 : 0,
-                  y: isMobileMenuOpen ? -6 : 0,
-                  width: isMobileMenuOpen ? "100%" : "100%",
-                  backgroundColor: isMobileMenuOpen ? "oklch(0.65 0.18 220)" : undefined
-                }}
-                transition={{ duration: 0.3, ease: "easeInOut" }}
-                whileHover={{ backgroundColor: "oklch(0.65 0.18 220)" }}
-              />
-            </div>
+          <motion.button
+            className="md:hidden p-2"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            whileTap={{ scale: 0.95 }}
+          >
+            {isMobileMenuOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </motion.button>
-          </div>
         </div>
 
         {/* Mobile Navigation */}
         <AnimatePresence>
           {isMobileMenuOpen && (
-            <motion.nav 
-              className="md:hidden mt-4 pb-4 border-t border-border pt-4 overflow-hidden mobile-menu"
+            <motion.div
               variants={mobileMenuVariants}
               initial="hidden"
               animate="visible"
               exit="hidden"
+              className="md:hidden overflow-hidden"
             >
-              <div className="flex flex-col space-y-3 items-center text-center">
-                {menuItems.map((item, index) => (
-                  item.href ? (
-                    <motion.a 
-                      key={index}
-                      href={item.href} 
-                      className="text-foreground font-medium cursor-pointer block py-2 w-full text-center flex items-center justify-center"
-                      custom={index}
-                      variants={mobileItemVariants}
-                      initial="hidden"
-                      animate="visible"
-                      whileHover={{ 
-                        color: "oklch(0.65 0.18 220)",
-                        transition: { duration: 0.3, ease: "easeInOut" }
-                      }}
-                      whileTap={{
-                        scale: 0.98,
-                        transition: { duration: 0.1 }
-                      }}
-                      onClick={(e) => {
-                        handleSmoothScroll(item.href, e);
-                        setIsMobileMenuOpen(false);
-                      }}
-                      style={{
-                        textDecoration: "none",
-                        background: "none",
-                        border: "none",
-                        outline: "none"
-                      }}
-                    >
-                      {item.label}
-                    </motion.a>
-                  ) : (
-                    <motion.button
-                      key={index}
+              <div className="py-4 space-y-4">
+                <Separator />
+                <div className="flex flex-col space-y-3">
+                  <button
+                    onClick={() => scrollToSection('features')}
+                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
+                  >
+                    Можливості
+                  </button>
+                  <button
+                    onClick={() => scrollToSection('pricing')}
+                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
+                  >
+                    Тарифи
+                  </button>
+                  <button
+                    onClick={() => scrollToSection('faq')}
+                    className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
+                  >
+                    FAQ
+                  </button>
+                  {onNavigateContacts && (
+                    <button
                       onClick={() => {
-                        item.onClick?.()
+                        onNavigateContacts()
                         setIsMobileMenuOpen(false)
                       }}
-                      className="text-foreground font-medium cursor-pointer block py-2 bg-transparent border-none text-center outline-none w-full flex items-center justify-center"
-                      custom={index}
-                      variants={mobileItemVariants}
-                      initial="hidden"
-                      animate="visible"
-                      whileHover={{ 
-                        color: "oklch(0.65 0.18 220)",
-                        transition: { duration: 0.3, ease: "easeInOut" }
-                      }}
-                      whileTap={{
-                        scale: 0.98,
-                        transition: { duration: 0.1 }
-                      }}
-                      style={{
-                        background: "none",
-                        border: "none",
-                        outline: "none",
-                        textDecoration: "none"
-                      }}
+                      className="text-left text-sm font-medium text-muted-foreground hover:text-foreground transition-colors py-2"
                     >
-                      {item.label}
-                    </motion.button>
-                  )
-                ))}
-                <motion.div
-                  custom={5}
-                  variants={mobileItemVariants}
-                  initial="hidden"
-                  animate="visible"
+                      Контакти
+                    </button>
+                  )}
+                </div>
+                <Separator />
+                <Button
+                  onClick={() => {
+                    onContactClick('Отримати демо')
+                    setIsMobileMenuOpen(false)
+                  }}
                   className="w-full"
                 >
-                  <Separator />
-                </motion.div>
-                <motion.a 
-                  href="tel:+380931776504" 
-                  className="text-muted-foreground cursor-pointer flex items-center justify-center"
-                  custom={6}
-                  variants={mobileItemVariants}
-                  initial="hidden"
-                  animate="visible"
-                >
-                  +38 (093) 177-65-04
-                </motion.a>
-                <motion.div
-                  custom={7}
-                  variants={mobileItemVariants}
-                  initial="hidden"
-                  animate="visible"
-                  className="flex justify-center w-full"
-                >
-                  <Button 
-                    onClick={() => {
-                      onContactClick(t('nav.call'))
-                      setIsMobileMenuOpen(false)
-                    }} 
-                    variant="outline" 
-                    size="sm" 
-                    className="cursor-pointer flex items-center justify-center max-w-xs w-full"
-                  >
-                    {t('nav.call')}
-                  </Button>
-                </motion.div>
+                  Отримати демо
+                </Button>
               </div>
-            </motion.nav>
+            </motion.div>
           )}
         </AnimatePresence>
       </div>

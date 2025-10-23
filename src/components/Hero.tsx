@@ -1,8 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { motion } from "framer-motion"
-import { OwlMascot, ParallaxBackground, FloatingElements } from "@/components"
-import { useTranslation } from "@/hooks/useTranslation"
+import { ParallaxBackground, FloatingElements, OwlMascot } from "@/components"
 import { memo } from "react"
 
 interface HeroProps {
@@ -10,14 +9,13 @@ interface HeroProps {
 }
 
 const Hero = memo(function Hero({ onContactClick }: HeroProps) {
-  const { t } = useTranslation()
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
-        delayChildren: 0.1
+        staggerChildren: 0.3,
+        delayChildren: 0.2
       }
     }
   }
@@ -28,7 +26,7 @@ const Hero = memo(function Hero({ onContactClick }: HeroProps) {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
+        duration: 0.8,
         ease: "easeOut"
       }
     }
@@ -41,275 +39,143 @@ const Hero = memo(function Hero({ onContactClick }: HeroProps) {
       y: 0,
       scale: 1,
       transition: {
-        duration: 0.6,
-        delay: 0.8,
+        duration: 0.8,
+        delay: 1.0,
         ease: "easeOut"
       }
     },
     hover: {
       scale: 1.05,
-      transition: { duration: 0.2 }
+      transition: { duration: 0.3 }
     },
     tap: {
       scale: 0.95,
-      transition: { duration: 0.1 }
+      transition: { duration: 0.2 }
     }
   }
 
   return (
-    <section className="hero-section relative py-12 sm:py-16 md:py-20 lg:py-24 
-                       bg-gradient-to-br from-secondary/20 via-background to-primary/5 overflow-hidden">
-      {/* Enhanced Parallax Background Elements */}
+    <section className="hero-section relative py-12 sm:py-16 md:py-20 lg:py-24
+                       bg-gradient-to-b from-secondary/30 to-background overflow-hidden">
+      {/* Parallax Background Elements */}
       <ParallaxBackground variant="subtle" />
       <FloatingElements density="low" theme="tech" />
-      
-      {/* Additional background patterns */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-20 left-10 w-32 h-32 border-2 border-primary rounded-lg rotate-12"></div>
-        <div className="absolute bottom-32 right-20 w-24 h-24 border border-accent rounded-full"></div>
-        <div className="absolute top-1/3 right-1/4 w-16 h-16 border border-primary/30 rotate-45"></div>
-      </div>
-      
+
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-7xl mx-auto">
-          {/* Enhanced Responsive Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center min-h-[600px]">
-            
-            {/* Enhanced Content Section */}
-            <motion.div 
-              className="order-2 lg:order-1 w-full text-center lg:text-left flex flex-col justify-center space-y-6"
+          {/* Responsive Layout: Stack vertically on mobile, horizontal on desktop */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center min-h-[600px]">
+
+            {/* Content Section - Left side on desktop, top on mobile */}
+            <motion.div
+              className="order-2 lg:order-1 w-full text-center lg:text-left flex flex-col justify-center"
               variants={containerVariants}
               initial="hidden"
               animate="visible"
             >
-              {/* Enhanced Badge */}
-              <motion.div variants={itemVariants} className="flex justify-center lg:justify-start mb-2">
-                <Badge variant="secondary" className="px-6 py-3 text-sm font-medium bg-primary/10 text-primary border-primary/20 hover:bg-primary/15 transition-colors">
-                  <span className="mr-2">🚀</span>
-                  {t('hero.badge')}
+              <motion.div variants={itemVariants} className="flex justify-center lg:justify-start mb-4 sm:mb-6">
+                <Badge variant="secondary" className="px-4 py-2">
+                  Автоматизація документообігу
                 </Badge>
               </motion.div>
-              
-              {/* Enhanced Typography */}
-              <motion.h1 
-                className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl 
-                          font-bold text-foreground mb-4 sm:mb-6 
+
+              <motion.h1
+                className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl
+                          font-bold text-foreground mb-4 sm:mb-6
                           tracking-tight leading-tight"
                 variants={itemVariants}
               >
-                <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-                  {t('hero.title')}
-                </span>
-                <motion.span 
-                  className="block text-primary mt-2"
-                  variants={itemVariants}
-                >
-                  {t('hero.subtitle')}
-                </motion.span>
+                Розпізнавання документів
               </motion.h1>
-              
-              <motion.p 
-                className="text-base sm:text-lg md:text-xl text-muted-foreground 
-                          leading-relaxed max-w-xl"
+
+              <motion.h2
+                className="text-xl sm:text-2xl md:text-3xl lg:text-4xl
+                          font-semibold text-primary mb-6 sm:mb-8
+                          tracking-tight leading-tight"
                 variants={itemVariants}
               >
-                {t('hero.description')}
+                Автоматичне завантаження накладних у 1С та BAS
+              </motion.h2>
+
+              <motion.p
+                className="text-base sm:text-lg md:text-xl text-muted-foreground
+                          mb-8 sm:mb-10 leading-relaxed max-w-2xl"
+                variants={itemVariants}
+              >
+                Розпізнавання прихідних документів і миттєве підвантаження в інформаційну базу без ручного вводу.
               </motion.p>
-              
-              {/* Enhanced CTA Button */}
-              <motion.div 
-                className="flex justify-center lg:justify-start pt-4"
+
+              <motion.div
+                className="flex justify-center lg:justify-start"
                 variants={buttonVariants}
                 initial="hidden"
                 animate="visible"
                 whileHover="hover"
                 whileTap="tap"
               >
-                <Button 
-                  size="lg" 
-                  className="text-lg sm:text-xl px-10 sm:px-12 py-6 sm:py-7 
+                <Button
+                  size="lg"
+                  className="text-base sm:text-lg px-8 sm:px-10 py-4 sm:py-5
                            w-full sm:w-auto max-w-sm
-                           flex items-center justify-center gap-3
-                           bg-gradient-to-r from-primary to-accent hover:from-primary/90 hover:to-accent/90
-                           shadow-lg hover:shadow-xl transition-all duration-300
-                           border-0 font-semibold"
-                  onClick={() => onContactClick(t('hero.cta.order'))}
+                           flex items-center justify-center
+                           hover:scale-105 transition-all duration-300"
+                  onClick={() => onContactClick('Спробувати безкоштовно')}
                 >
-                  <span>✨</span>
-                  {t('hero.cta.order')}
-                  <span>🎯</span>
+                  Спробувати безкоштовно
                 </Button>
               </motion.div>
+            </motion.div>
 
-              {/* Trust indicators */}
-              <motion.div 
-                className="flex flex-wrap justify-center lg:justify-start gap-6 pt-8 text-sm text-muted-foreground"
-                variants={itemVariants}
-                initial="hidden"
-                animate="visible"
-                transition={{ delay: 1 }}
+            {/* Insight card із совою */}
+            <motion.div
+              className="order-1 lg:order-2 flex justify-center lg:justify-end items-center w-full"
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
+            >
+              <motion.div
+                className="relative w-full max-w-md rounded-3xl border border-border/40 bg-card/70 backdrop-blur-md p-8 shadow-2xl"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, ease: "easeOut", delay: 0.6 }}
               >
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                  <span>Швидке впровадження</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-blue-500"></div>
-                  <span>24/7 підтримка</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 rounded-full bg-purple-500"></div>
-                  <span>Гарантія якості</span>
+                <div className="absolute -top-12 -left-12 h-32 w-32 rounded-full bg-primary/20 blur-3xl" />
+                <div className="absolute -bottom-14 -right-14 h-40 w-40 rounded-full bg-accent/15 blur-3xl" />
+
+                <div className="relative flex flex-col items-center gap-6">
+                  <div className="w-full max-w-[220px] sm:max-w-[260px] lg:max-w-[280px]">
+                    <OwlMascot size="2xl" animated showDocuments className="mx-auto drop-shadow-xl relative z-30" />
+                  </div>
+
+                  <div>
+                    <p className="text-sm uppercase tracking-wide text-muted-foreground/80">
+                      SmartDocs Insights
+                    </p>
+                    <p className="mt-2 text-3xl font-bold text-foreground">
+                      80% часу бухгалтера <span className="text-primary">економиться</span>
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-4">
+                    {[
+                      { value: "16+", label: "років досвіду" },
+                      { value: "200+", label: "проєктів автоматизації" },
+                      { value: "40+", label: "експертів у команді" },
+                      { value: "24/7", label: "підтримка клієнтів" }
+                    ].map((stat) => (
+                      <div key={stat.label} className="rounded-2xl bg-background/60 p-3 shadow-sm">
+                        <p className="text-2xl font-bold text-foreground">{stat.value}</p>
+                        <p className="text-xs text-muted-foreground">{stat.label}</p>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="rounded-2xl border border-dashed border-primary/30 bg-primary/5 p-4 text-sm text-muted-foreground text-center">
+                    <p className="font-semibold text-foreground">Фокус на точності даних</p>
+                    <p>Кожен документ проходить валідацію та підбір контрагентів без ручних дій.</p>
+                  </div>
                 </div>
               </motion.div>
-            </motion.div>
-            {/* Enhanced Owl Mascot Section */}
-            <motion.div 
-              className="order-1 lg:order-2 flex justify-center lg:justify-end items-center w-full relative"
-              initial={{ opacity: 0, x: 50, scale: 0.9 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
-            >
-              {/* Main Owl Container with enhanced styling */}
-              <div className="relative scale-75 sm:scale-85 md:scale-95 lg:scale-110 xl:scale-125 
-                             flex justify-center items-center">
-                
-                {/* Glowing background effect */}
-                <motion.div 
-                  className="absolute inset-0 bg-gradient-to-br from-primary/10 to-accent/10 rounded-full blur-3xl"
-                  animate={{
-                    scale: [1, 1.2, 1],
-                    opacity: [0.3, 0.6, 0.3]
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    ease: "easeInOut"
-                  }}
-                />
-                
-                <OwlMascot 
-                  size="2xl" 
-                  className="drop-shadow-2xl relative z-10" 
-                  variant="wizard"
-                />
-                
-                {/* Enhanced floating tech elements with better positioning */}
-                <motion.div
-                  className="absolute -right-8 top-16 flex items-center justify-center w-8 h-8 bg-primary/10 rounded-lg border border-primary/20"
-                  animate={{
-                    scale: [1, 1.1, 1],
-                    opacity: [0.5, 0.8, 0.5],
-                    y: [0, -12, 0],
-                    rotate: [0, 10, 0]
-                  }}
-                  transition={{
-                    duration: 3.5,
-                    repeat: Infinity,
-                    delay: 0.5
-                  }}
-                >
-                  <span className="text-primary text-sm font-mono">1C</span>
-                </motion.div>
-                
-                <motion.div
-                  className="absolute -left-6 bottom-20 flex items-center justify-center w-10 h-6 bg-accent/10 rounded border border-accent/20"
-                  animate={{
-                    scale: [1, 1.2, 1],
-                    opacity: [0.4, 0.7, 0.4],
-                    x: [0, -8, 0],
-                    rotate: [0, -5, 0]
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    delay: 1
-                  }}
-                >
-                  <span className="text-accent text-xs font-bold">BAS</span>
-                </motion.div>
-                
-                <motion.div
-                  className="absolute right-12 bottom-12 flex items-center justify-center w-6 h-6 bg-green-500/10 rounded-full border border-green-500/20"
-                  animate={{
-                    scale: [1, 1.3, 1],
-                    opacity: [0.6, 0.9, 0.6],
-                    rotate: [0, 180, 360]
-                  }}
-                  transition={{
-                    duration: 4,
-                    repeat: Infinity,
-                    delay: 0.2
-                  }}
-                >
-                  <span className="text-green-600 text-xs">✓</span>
-                </motion.div>
-                
-                {/* Document/Invoice floating animation */}
-                <motion.div
-                  className="absolute top-8 right-2 flex flex-col items-center"
-                  animate={{
-                    opacity: [0.3, 0.6, 0.3],
-                    y: [0, -8, 0]
-                  }}
-                  transition={{
-                    duration: 2.5,
-                    repeat: Infinity,
-                    delay: 1.5
-                  }}
-                >
-                  <div className="w-6 h-8 bg-white border border-primary/30 rounded-sm shadow-sm mb-1"></div>
-                  <div className="w-2 h-2 rounded-full bg-primary/40"></div>
-                </motion.div>
-                
-                {/* Automation arrows */}
-                <motion.div
-                  className="absolute top-1/2 -right-4 text-primary/60"
-                  animate={{
-                    x: [0, 10, 0],
-                    opacity: [0.4, 0.8, 0.4]
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    delay: 2
-                  }}
-                >
-                  <span className="text-lg">→</span>
-                </motion.div>
-                
-                {/* Additional tech particles */}
-                <motion.div
-                  className="absolute top-12 left-8 text-xs text-primary/40 font-mono"
-                  animate={{
-                    opacity: [0.2, 0.6, 0.2],
-                    rotate: [0, -15, 0],
-                    scale: [0.8, 1, 0.8]
-                  }}
-                  transition={{
-                    duration: 5,
-                    repeat: Infinity,
-                    delay: 3
-                  }}
-                >
-                  {"{ AI }"}
-                </motion.div>
-                
-                <motion.div
-                  className="absolute bottom-8 left-4 text-xs text-accent/40 font-mono"
-                  animate={{
-                    opacity: [0.3, 0.7, 0.3],
-                    y: [0, -5, 0]
-                  }}
-                  transition={{
-                    duration: 3.5,
-                    repeat: Infinity,
-                    delay: 1.8
-                  }}
-                >
-                  {"OCR"}
-                </motion.div>
-              </div>
             </motion.div>
           </div>
         </div>

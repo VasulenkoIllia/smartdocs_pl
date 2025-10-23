@@ -1,588 +1,266 @@
-import React, { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { memo } from "react"
+import { cn } from "@/lib/utils"
+import "@/styles/owlMascot.css"
 
-type OwlVariant = 'default' | 'happy' | 'sleepy'
-type OwlSize = 'small' | 'medium' | 'large'
+type OwlSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl"
 
 interface OwlMascotProps {
-  variant?: OwlVariant
   size?: OwlSize
+  animated?: boolean
+  showDocuments?: boolean
   className?: string
-  autoAnimate?: boolean
 }
 
-export const OwlMascot: React.FC<OwlMascotProps> = ({
-  variant = 'default',
-  size = 'medium',
-  className = '',
-  autoAnimate = true
-}) => {
-  const [isHovered, setIsHovered] = useState(false)
-  const [isBlinking, setIsBlinking] = useState(false)
-  const [lookDirection, setLookDirection] = useState({ x: 0, y: 0 })
-  const [showSparkles, setShowSparkles] = useState(false)
+const sizeClasses: Record<OwlSize, string> = {
+  xs: "w-10",
+  sm: "w-16",
+  md: "w-24",
+  lg: "w-32",
+  xl: "w-40",
+  "2xl": "w-60"
+}
 
-  // Size classes
-  const sizeClasses = {
-    small: 'w-16 h-16',
-    medium: 'w-24 h-24',
-    large: 'w-32 h-32'
-  }
-
-  // Auto blink effect
-  useEffect(() => {
-    if (!autoAnimate) return
-    
-    const blinkTimer = setInterval(() => {
-      setIsBlinking(true)
-      setTimeout(() => setIsBlinking(false), 200)
-    }, 3000 + Math.random() * 2000)
-
-    return () => clearInterval(blinkTimer)
-  }, [autoAnimate])
-
-  // Auto look around effect
-  useEffect(() => {
-    if (!autoAnimate) return
-
-    const lookTimer = setInterval(() => {
-      const x = (Math.random() - 0.5) * 4
-      const y = (Math.random() - 0.5) * 3
-      setLookDirection({ x, y })
-      
-      setTimeout(() => {
-        setLookDirection({ x: 0, y: 0 })
-      }, 1500)
-    }, 4000 + Math.random() * 3000)
-
-    return () => clearInterval(lookTimer)
-  }, [autoAnimate])
-
-  const handleMouseEnter = () => {
-    setIsHovered(true)
-    setShowSparkles(true)
-  }
-
-  const handleMouseLeave = () => {
-    setIsHovered(false)
-    setTimeout(() => setShowSparkles(false), 500)
-  }
-
-  // Main owl variants
-  const owlVariants = {
-    initial: { opacity: 0, scale: 0.8, rotate: -10 },
-    animate: {
-      opacity: 1,
-      scale: 1,
-      rotate: 0,
-      transition: {
-        duration: 0.8,
-        ease: "easeOut",
-        delay: 0.3
-      }
-    },
-    hover: {
-      scale: 1.15,
-      rotate: [0, -3, 3, -2, 2, 0],
-      y: [-2, -8, -4, -6, -2],
-      transition: {
-        duration: 2,
-        ease: "easeInOut",
-        repeat: Infinity
-      }
-    },
-    float: {
-      y: [0, -5, 0, -3, 0],
-      rotate: [0, 1, 0, -1, 0],
-      transition: {
-        duration: 6,
-        ease: "easeInOut",
-        repeat: Infinity,
-        repeatDelay: 1
-      }
-    }
-  }
-
-  const OwlSVG = () => (
-    <svg
-      viewBox="0 0 200 200"
-      className={`${sizeClasses[size]} ${className}`}
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      {/* Sparkles animation for interactive elements */}
-      <AnimatePresence>
-        {showSparkles && (
-          <>
-            {[...Array(6)].map((_, i) => (
-              <motion.circle
-                key={`sparkle-${i}`}
-                cx={30 + (i * 30) + Math.sin(i) * 20}
-                cy={30 + (i % 3) * 50}
-                r="2"
-                fill="url(#sparkleGradient)"
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{
-                  opacity: [0, 1, 0],
-                  scale: [0, 1.5, 0],
-                  rotate: [0, 360],
-                  y: [0, -20, -40]
-                }}
-                exit={{ opacity: 0, scale: 0 }}
-                transition={{
-                  duration: 2,
-                  delay: i * 0.2,
-                  ease: "easeOut",
-                  repeat: 1
-                }}
-              />
-            ))}
-          </>
-        )}
-      </AnimatePresence>
-
-      <defs>
-        {/* Owl body gradient */}
-        <radialGradient id="owlBodyGradient" cx="0.5" cy="0.4" r="0.8">
-          <stop offset="0%" stopColor="oklch(0.85 0.08 260)" />
-          <stop offset="50%" stopColor="oklch(0.75 0.12 250)" />
-          <stop offset="100%" stopColor="oklch(0.65 0.15 240)" />
-        </radialGradient>
-
-        {/* Wing gradient */}
-        <linearGradient id="wingGradient" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="oklch(0.7 0.15 250)" />
-          <stop offset="100%" stopColor="oklch(0.6 0.18 240)" />
-        </linearGradient>
-
-        {/* Eye gradient */}
-        <radialGradient id="eyeGradient" cx="0.3" cy="0.3" r="0.8">
-          <stop offset="0%" stopColor="oklch(0.95 0.02 180)" />
-          <stop offset="70%" stopColor="oklch(0.90 0.05 200)" />
-          <stop offset="100%" stopColor="oklch(0.80 0.08 220)" />
-        </radialGradient>
-
-        {/* Beak gradient */}
-        <linearGradient id="beakGradient" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="oklch(0.75 0.15 70)" />
-          <stop offset="100%" stopColor="oklch(0.65 0.20 60)" />
-        </linearGradient>
-
-        {/* Sparkle gradient */}
-        <radialGradient id="sparkleGradient" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0%" stopColor="oklch(0.85 0.15 280)" />
-          <stop offset="100%" stopColor="oklch(0.70 0.20 270)" />
-        </radialGradient>
-
-        {/* Shadow filter */}
-        <filter id="owlShadow" x="-50%" y="-30%" width="200%" height="160%">
-          <feDropShadow dx="0" dy="8" stdDeviation="12" floodOpacity="0.15"/>
-        </filter>
-      </defs>
-
-      {/* Shadow behind owl */}
-      <motion.ellipse
-        cx="100"
-        cy="165"
-        rx="45"
-        ry="8"
-        fill="oklch(0.3 0.05 260)"
-        opacity="0.2"
-        animate={{
-          rx: [40, 50, 40],
-          opacity: [0.1, 0.25, 0.1]
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Main owl body */}
-      <motion.ellipse
-        cx="100"
-        cy="120"
-        rx="50"
-        ry="45"
-        fill="url(#owlBodyGradient)"
-        filter="url(#owlShadow)"
-        animate={{
-          ry: [44, 46, 44],
-          rx: [49, 51, 49]
-        }}
-        transition={{
-          duration: 4,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Owl head (slightly overlapping body) */}
-      <motion.circle
-        cx="100"
-        cy="85"
-        r="42"
-        fill="url(#owlBodyGradient)"
-        animate={{
-          r: [41, 43, 41]
-        }}
-        transition={{
-          duration: 4.5,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Left wing */}
-      <motion.ellipse
-        cx="70"
-        cy="125"
-        rx="18"
-        ry="35"
-        fill="url(#wingGradient)"
-        animate={
-          variant === "happy" ? {
-            rotate: [-5, -15, -5],
-            rx: [18, 20, 18]
-          } : {
-            rotate: [-8, -5, -8]
-          }
-        }
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Right wing */}
-      <motion.ellipse
-        cx="130"
-        cy="125"
-        rx="18"
-        ry="35"
-        fill="url(#wingGradient)"
-        animate={
-          variant === "happy" ? {
-            rotate: [5, 15, 5],
-            rx: [18, 20, 18]
-          } : {
-            rotate: [8, 5, 8]
-          }
-        }
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Ear tufts */}
-      <motion.ellipse
-        cx="82"
-        cy="55"
-        rx="6"
-        ry="15"
-        fill="url(#wingGradient)"
-        transform="rotate(-20 82 55)"
-        animate={{
-          ry: [14, 16, 14],
-          rotate: [-22, -18, -22]
-        }}
-        transition={{
-          duration: 2.5,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-      
-      <motion.ellipse
-        cx="118"
-        cy="55"
-        rx="6"
-        ry="15"
-        fill="url(#wingGradient)"
-        transform="rotate(20 118 55)"
-        animate={{
-          ry: [14, 16, 14],
-          rotate: [22, 18, 22]
-        }}
-        transition={{
-          duration: 2.5,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Large owl eyes */}
-      <motion.circle
-        cx="88"
-        cy="80"
-        r="16"
-        fill="url(#eyeGradient)"
-        stroke="oklch(0.6 0.15 240)"
-        strokeWidth="1"
-        animate={{
-          r: isBlinking ? [16, 2, 16] : [15.5, 16.5, 15.5]
-        }}
-        transition={{
-          duration: isBlinking ? 0.3 : 3,
-          repeat: isBlinking ? 0 : Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      <motion.circle
-        cx="112"
-        cy="80"
-        r="16"
-        fill="url(#eyeGradient)"
-        stroke="oklch(0.6 0.15 240)"
-        strokeWidth="1"
-        animate={{
-          r: isBlinking ? [16, 2, 16] : [15.5, 16.5, 15.5]
-        }}
-        transition={{
-          duration: isBlinking ? 0.3 : 3,
-          repeat: isBlinking ? 0 : Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Pupils */}
-      <motion.circle
-        cx={88 + lookDirection.x * 2}
-        cy={80 + lookDirection.y * 2}
-        r="6"
-        fill="oklch(0.2 0.1 260)"
-        animate={{
-          r: isBlinking ? [6, 0, 6] : [5.5, 6.5, 5.5]
-        }}
-        transition={{
-          duration: isBlinking ? 0.3 : 2,
-          repeat: isBlinking ? 0 : Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      <motion.circle
-        cx={112 + lookDirection.x * 2}
-        cy={80 + lookDirection.y * 2}
-        r="6"
-        fill="oklch(0.2 0.1 260)"
-        animate={{
-          r: isBlinking ? [6, 0, 6] : [5.5, 6.5, 5.5]
-        }}
-        transition={{
-          duration: isBlinking ? 0.3 : 2,
-          repeat: isBlinking ? 0 : Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Eye highlights */}
-      <motion.circle
-        cx={90 + lookDirection.x}
-        cy={78 + lookDirection.y}
-        r="2"
-        fill="oklch(0.95 0.02 180)"
-        animate={{
-          opacity: isBlinking ? [1, 0, 1] : [0.8, 1, 0.8],
-          r: [1.5, 2.5, 1.5]
-        }}
-        transition={{
-          duration: isBlinking ? 0.3 : 2.5,
-          repeat: isBlinking ? 0 : Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      <motion.circle
-        cx={114 + lookDirection.x}
-        cy={78 + lookDirection.y}
-        r="2"
-        fill="oklch(0.95 0.02 180)"
-        animate={{
-          opacity: isBlinking ? [1, 0, 1] : [0.8, 1, 0.8],
-          r: [1.5, 2.5, 1.5]
-        }}
-        transition={{
-          duration: isBlinking ? 0.3 : 2.5,
-          repeat: isBlinking ? 0 : Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Beak */}
-      <motion.path
-        d="M100 95 L95 105 L105 105 Z"
-        fill="url(#beakGradient)"
-        animate={
-          variant === "happy" ? {
-            d: [
-              "M100 95 L95 105 L105 105 Z",
-              "M100 95 L94 106 L106 106 Z", 
-              "M100 95 L95 105 L105 105 Z"
-            ]
-          } : {
-            scale: [1, 1.05, 1]
-          }
-        }
-        transition={{
-          duration: 2,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Chest pattern */}
-      <motion.ellipse
-        cx="100"
-        cy="135"
-        rx="25"
-        ry="20"
-        fill="oklch(0.80 0.06 250)"
-        opacity="0.6"
-        animate={{
-          ry: [19, 21, 19],
-          opacity: [0.5, 0.7, 0.5]
-        }}
-        transition={{
-          duration: 3.5,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Chest feather lines */}
-      {[...Array(3)].map((_, i) => (
-        <motion.line
-          key={`feather-${i}`}
-          x1="100"
-          y1={125 + i * 8}
-          x2="100"
-          y2={132 + i * 8}
-          stroke="oklch(0.70 0.10 240)"
-          strokeWidth="1.5"
-          opacity="0.4"
-          animate={{
-            opacity: [0.3, 0.5, 0.3],
-            y1: [125 + i * 8, 124 + i * 8, 125 + i * 8]
-          }}
-          transition={{
-            duration: 2 + i * 0.5,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        />
-      ))}
-
-      {/* Feet */}
-      <motion.ellipse
-        cx="85"
-        cy="160"
-        rx="8"
-        ry="4"
-        fill="url(#beakGradient)"
-        animate={{
-          ry: [3.5, 4.5, 3.5]
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      <motion.ellipse
-        cx="115"
-        cy="160"
-        rx="8"
-        ry="4"
-        fill="url(#beakGradient)"
-        animate={{
-          ry: [3.5, 4.5, 3.5]
-        }}
-        transition={{
-          duration: 3,
-          repeat: Infinity,
-          ease: "easeInOut"
-        }}
-      />
-
-      {/* Claws */}
-      {[...Array(6)].map((_, i) => (
-        <motion.line
-          key={`claw-${i}`}
-          x1={80 + (i % 3) * 3 + (i >= 3 ? 32 : 0)}
-          y1="162"
-          x2={80 + (i % 3) * 3 + (i >= 3 ? 32 : 0)}
-          y2="167"
-          stroke="oklch(0.4 0.15 50)"
-          strokeWidth="1"
-          animate={{
-            y2: [166, 168, 166]
-          }}
-          transition={{
-            duration: 2.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: i * 0.1
-          }}
-        />
-      ))}
-    </svg>
-  )
-
+const OwlMascot = memo(function OwlMascot({
+  size = "md",
+  animated = true,
+  showDocuments = false,
+  className
+}: OwlMascotProps) {
   return (
-    <motion.div
-      variants={owlVariants}
-      initial="initial"
-      animate={["animate", "float"]}
-      whileHover="hover"
-      className="cursor-pointer relative max-w-fit"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+    <div
+      className={cn(
+        "smart-owl",
+        sizeClasses[size],
+        !animated && "smart-owl--static",
+        !showDocuments && "smart-owl--no-docs",
+        className
+      )}
     >
-      <div className="flex-shrink-0">
-        <OwlSVG />
-      </div>
-      
-      {/* Enhanced interactive elements */}
-      <AnimatePresence>
-        {(showSparkles || isHovered) && (
-          <>
-            {[...Array(8)].map((_, i) => (
-              <motion.div
-                key={`sparkle-${i}`}
-                className="absolute pointer-events-none"
-                style={{
-                  left: `${20 + (i % 4) * 20}%`,
-                  top: `${20 + Math.floor(i / 4) * 40}%`,
-                }}
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{
-                  opacity: [0, 1, 0],
-                  scale: [0, 1, 0],
-                  rotate: [0, 360],
-                  y: [0, -20, -40]
-                }}
-                exit={{ opacity: 0, scale: 0 }}
-                transition={{
-                  duration: 2,
-                  delay: i * 0.2,
-                  ease: "easeOut"
-                }}
-              >
-                <span className="text-lg">✨</span>
-              </motion.div>
-            ))}
-          </>
-        )}
-      </AnimatePresence>
-    </motion.div>
+      <svg
+        viewBox="0 0 200 200"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        role="img"
+        aria-label="Анімована корпоративна сова SmartDocs"
+      >
+        <defs>
+          <linearGradient id="docGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#f8faff" />
+            <stop offset="100%" stopColor="#d3deff" />
+          </linearGradient>
+          <linearGradient id="docFold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#d8e2ff" />
+            <stop offset="100%" stopColor="#b7c5ef" />
+          </linearGradient>
+          <radialGradient id="docGlowGradientBlue" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stopColor="#609bff" stopOpacity="0.95" />
+            <stop offset="55%" stopColor="#79b1ff" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#a3c1ff" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="docGlowGradientPink" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stopColor="#ff5f9a" stopOpacity="0.9" />
+            <stop offset="60%" stopColor="#ff7fb0" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#ffb1cf" stopOpacity="0" />
+          </radialGradient>
+          <filter id="docGlowBlur" x="-120%" y="-120%" width="340%" height="340%">
+            <feGaussianBlur stdDeviation="6.8" />
+          </filter>
+        </defs>
+
+        <g className="owl-figure">
+          <ellipse className="shadow" cx="100" cy="155" rx="40" ry="6" fill="hsl(215, 25%, 27%)" opacity="0.15" />
+
+          <g className="body">
+            <ellipse
+              cx="100"
+              cy="120"
+              rx="45"
+              ry="55"
+              fill="hsl(215, 75%, 70%)"
+              stroke="hsl(215, 75%, 55%)"
+              strokeWidth="2"
+            />
+            <ellipse cx="100" cy="130" rx="28" ry="35" fill="hsl(215, 75%, 85%)" />
+          </g>
+
+          <g className="wing wing-left">
+            <ellipse
+              className="wing-shape"
+              cx="70"
+              cy="110"
+              rx="15"
+              ry="25"
+              fill="hsl(215, 75%, 60%)"
+              stroke="hsl(215, 75%, 45%)"
+              strokeWidth="1.5"
+            />
+          </g>
+          <g className="wing wing-right">
+            <ellipse
+              className="wing-shape wave"
+              cx="130"
+              cy="110"
+              rx="15"
+              ry="25"
+              fill="hsl(215, 75%, 60%)"
+              stroke="hsl(215, 75%, 45%)"
+              strokeWidth="1.5"
+            />
+          </g>
+
+          <g className="head">
+            <circle cx="100" cy="85" r="35" fill="hsl(215, 75%, 70%)" stroke="hsl(215, 75%, 55%)" strokeWidth="2" />
+          </g>
+
+          <ellipse className="ear-left" cx="85" cy="55" rx="8" ry="15" fill="hsl(215, 75%, 55%)" />
+          <ellipse className="ear-right" cx="115" cy="55" rx="8" ry="15" fill="hsl(215, 75%, 55%)" />
+
+          <g className="eye eye-left">
+            <circle cx="88" cy="78" r="12" fill="#ffffff" stroke="hsl(215, 25%, 40%)" strokeWidth="1" />
+            <circle cx="88" cy="78" r="7" fill="hsl(215, 100%, 25%)" />
+            <circle cx="90" cy="75" r="2" fill="#ffffff" opacity="0.9" />
+          </g>
+
+          <g className="eye eye-right">
+            <circle cx="112" cy="78" r="12" fill="#ffffff" stroke="hsl(215, 25%, 40%)" strokeWidth="1" />
+            <circle cx="112" cy="78" r="7" fill="hsl(215, 100%, 25%)" />
+            <circle cx="114" cy="75" r="2" fill="#ffffff" opacity="0.9" />
+          </g>
+
+          <path className="beak" d="M100 90 L95 100 L105 100 Z" fill="hsl(35, 75%, 60%)" stroke="hsl(35, 75%, 45%)" strokeWidth="1" />
+
+          <g fill="hsl(35, 75%, 60%)" stroke="hsl(35, 75%, 45%)" strokeWidth="1">
+            <ellipse cx="85" cy="170" rx="8" ry="5" />
+            <ellipse cx="115" cy="170" rx="8" ry="5" />
+            <line x1="78" y1="172" x2="76" y2="175" strokeWidth="1.5" />
+            <line x1="82" y1="173" x2="80" y2="176" strokeWidth="1.5" />
+            <line x1="88" y1="173" x2="86" y2="176" strokeWidth="1.5" />
+            <line x1="108" y1="172" x2="106" y2="175" strokeWidth="1.5" />
+            <line x1="115" y1="173" x2="113" y2="176" strokeWidth="1.5" />
+            <line x1="122" y1="172" x2="124" y2="175" strokeWidth="1.5" />
+          </g>
+
+          {showDocuments && (
+            <g className="documents" transform="translate(110 90)">
+              <g className="doc doc-1" transform="translate(58 -64) rotate(6)">
+                <circle className="doc-glow doc-glow-blue doc-glow-1" cx="0" cy="0" r="22" fill="url(#docGlowGradientBlue)" filter="url(#docGlowBlur)" />
+                <circle className="doc-glow doc-glow-pink doc-glow-1" cx="0" cy="0" r="24" fill="url(#docGlowGradientPink)" filter="url(#docGlowBlur)" />
+                <path
+                  d="M-10 -12h18a4 4 0 0 1 4 4v18l-7 7h-15a4 4 0 0 1 -4 -4v-21a4 4 0 0 1 4 -4z"
+                  fill="url(#docGradient)"
+                  stroke="rgba(52, 82, 155, 0.35)"
+                  strokeWidth="1.2"
+                />
+                <path d="M7 -12h4a4 4 0 0 1 4 4v6l-6 -0.2z" fill="url(#docFold)" />
+                <line x1="-7" y1="-2" x2="4" y2="-2" stroke="rgba(48,76,138,0.35)" strokeWidth="1" strokeLinecap="round" />
+                <line x1="-7" y1="3" x2="1" y2="3" stroke="rgba(48,76,138,0.25)" strokeWidth="1" strokeLinecap="round" />
+                <rect x="-6" y="-8" width="7" height="3.4" rx="1" fill="#a8c6ff" opacity="0.6" />
+                <rect x="-6" y="-3" width="9" height="2.6" rx="1.3" fill="rgba(71,102,170,0.28)" />
+                <rect x="-6" y="1" width="8" height="2.4" rx="1.2" fill="rgba(71,102,170,0.2)" />
+                <g transform="translate(-18 -16)">
+                  <g className="spark">
+                    <path d="M0 -2 L1.5 -0.7 L2.4 0 L1.5 0.7 L0 2 L-1.5 0.7 L-2.4 0 L-1.5 -0.7 Z" fill="#dce7ff" opacity="0.85" />
+                    <circle cx="0.8" cy="-0.3" r="0.8" fill="#f1f6ff" opacity="0.9" />
+                  </g>
+                </g>
+              </g>
+
+              <g className="doc doc-2" transform="translate(-66 -12) rotate(-8)">
+                <circle className="doc-glow doc-glow-blue doc-glow-2" cx="0" cy="0" r="22" fill="url(#docGlowGradientBlue)" filter="url(#docGlowBlur)" />
+                <circle className="doc-glow doc-glow-pink doc-glow-2" cx="0" cy="0" r="24" fill="url(#docGlowGradientPink)" filter="url(#docGlowBlur)" />
+                <path
+                  d="M-12 -16h22a4 4 0 0 1 4 4v20l-9 9h-17a4 4 0 0 1 -4 -4v-25a4 4 0 0 1 4 -4z"
+                  fill="url(#docGradient)"
+                  stroke="rgba(52, 82, 155, 0.35)"
+                  strokeWidth="1.2"
+                />
+                <path d="M8 -16h4a4 4 0 0 1 4 4v6l-7 -0.2z" fill="url(#docFold)" />
+                <line x1="-9" y1="-4" x2="4" y2="-4" stroke="rgba(48,76,138,0.35)" strokeWidth="1.2" strokeLinecap="round" />
+                <line x1="-9" y1="2" x2="0" y2="2" stroke="rgba(48,76,138,0.3)" strokeWidth="1" strokeLinecap="round" />
+                <rect x="-8" y="-12" width="9" height="4" rx="1" fill="#a8c6ff" opacity="0.6" />
+                <rect x="-8" y="-6" width="12" height="2.8" rx="1.4" fill="rgba(71,102,170,0.28)" />
+                <rect x="-8" y="-1" width="10" height="2.4" rx="1.2" fill="rgba(71,102,170,0.2)" />
+                <g transform="translate(24 -12)">
+                  <g className="spark spark-2">
+                    <path d="M0 -2 L1.6 -0.6 L2.6 0 L1.6 0.6 L0 2 L-1.6 0.6 L-2.6 0 L-1.6 -0.6 Z" fill="#cddcff" opacity="0.8" />
+                    <circle cx="0.6" cy="-0.4" r="0.7" fill="#eef3ff" opacity="0.85" />
+                  </g>
+                </g>
+              </g>
+
+              <g className="doc doc-3" transform="translate(54 40) rotate(12)">
+                <circle className="doc-glow doc-glow-blue doc-glow-3" cx="0" cy="0" r="22" fill="url(#docGlowGradientBlue)" filter="url(#docGlowBlur)" />
+                <circle className="doc-glow doc-glow-pink doc-glow-3" cx="0" cy="0" r="24" fill="url(#docGlowGradientPink)" filter="url(#docGlowBlur)" />
+                <path
+                  d="M-11 -15h20a4 4 0 0 1 4 4v18l-8 8h-16a4 4 0 0 1 -4 -4v-23a4 4 0 0 1 4 -4z"
+                  fill="url(#docGradient)"
+                  stroke="rgba(52, 82, 155, 0.35)"
+                  strokeWidth="1.2"
+                />
+                <path d="M7 -15h4a4 4 0 0 1 4 4v6l-6 -0.2z" fill="url(#docFold)" />
+                <line x1="-8" y1="-3" x2="4" y2="-3" stroke="rgba(48,76,138,0.35)" strokeWidth="1" strokeLinecap="round" />
+                <line x1="-8" y1="3" x2="2" y2="3" stroke="rgba(48,76,138,0.25)" strokeWidth="1" strokeLinecap="round" />
+                <rect x="-7" y="-11" width="8" height="3.4" rx="1" fill="#92bbff" opacity="0.55" />
+                <rect x="-7" y="-6" width="10" height="2.4" rx="1.2" fill="rgba(65,96,158,0.26)" />
+                <rect x="-7" y="-1" width="9" height="2.2" rx="1.1" fill="rgba(65,96,158,0.2)" />
+                <g transform="translate(20 18)">
+                  <g className="spark spark-3">
+                    <path d="M0 -2.2 L1.3 -0.7 L2.2 0 L1.3 0.7 L0 2.2 L-1.3 0.7 L-2.2 0 L-1.3 -0.7 Z" fill="#d4e1ff" opacity="0.82" />
+                    <circle cx="-0.4" cy="0.3" r="0.8" fill="#f4f8ff" opacity="0.8" />
+                  </g>
+                </g>
+              </g>
+
+              <g className="doc doc-4" transform="translate(-40 44) rotate(-10)">
+                <circle className="doc-glow doc-glow-blue doc-glow-4" cx="0" cy="0" r="21" fill="url(#docGlowGradientBlue)" filter="url(#docGlowBlur)" />
+                <circle className="doc-glow doc-glow-pink doc-glow-4" cx="0" cy="0" r="23" fill="url(#docGlowGradientPink)" filter="url(#docGlowBlur)" />
+                <path
+                  d="M-10 -13h20a4 4 0 0 1 4 4v16l-7 7h-17a4 4 0 0 1 -4 -4v-19a4 4 0 0 1 4 -4z"
+                  fill="url(#docGradient)"
+                  stroke="rgba(52, 82, 155, 0.33)"
+                  strokeWidth="1.2"
+                />
+                <path d="M6 -13h4a4 4 0 0 1 4 4v6l-6 -0.2z" fill="url(#docFold)" />
+                <line x1="-7" y1="-4" x2="4" y2="-4" stroke="rgba(48,76,138,0.32)" strokeWidth="1.1" strokeLinecap="round" />
+                <line x1="-7" y1="1" x2="2" y2="1" stroke="rgba(48,76,138,0.28)" strokeWidth="0.95" strokeLinecap="round" />
+                <line x1="-7" y1="6" x2="0" y2="6" stroke="rgba(48,76,138,0.24)" strokeWidth="0.9" strokeLinecap="round" />
+                <rect x="-6" y="-9" width="7" height="3.4" rx="1" fill="#9dbdff" opacity="0.6" />
+                <rect x="-6" y="-4" width="10" height="2.6" rx="1.3" fill="rgba(71,102,170,0.28)" />
+                <rect x="-6" y="0" width="8" height="2.2" rx="1.1" fill="rgba(71,102,170,0.2)" />
+                <g transform="translate(-20 14)">
+                  <g className="spark spark-3">
+                    <path d="M0 -2 L1.2 -0.7 L2 0 L1.2 0.7 L0 2 L-1.2 0.7 L-2 0 L-1.2 -0.7 Z" fill="#dbe6ff" opacity="0.82" />
+                    <circle cx="-0.3" cy="0.2" r="0.7" fill="#f4f9ff" opacity="0.82" />
+                  </g>
+                </g>
+              </g>
+
+              <g className="label label-1" transform="translate(66 -70) rotate(6)">
+                <text textAnchor="middle" dominantBaseline="middle">
+                  INVOICE
+                </text>
+              </g>
+              <g className="label label-2" transform="translate(-72 -12) rotate(-12)">
+                <text textAnchor="middle" dominantBaseline="middle">
+                  WAYBILL
+                </text>
+              </g>
+              <g className="label label-3" transform="translate(58 46) rotate(12)">
+                <text textAnchor="middle" dominantBaseline="middle">
+                  REFUND
+                </text>
+              </g>
+              <g className="label label-4" transform="translate(-38 60) rotate(-6)">
+                <text textAnchor="middle" dominantBaseline="middle">
+                  FACTURA
+                </text>
+              </g>
+            </g>
+          )}
+        </g>
+      </svg>
+    </div>
   )
-}
+})
 
 export default OwlMascot

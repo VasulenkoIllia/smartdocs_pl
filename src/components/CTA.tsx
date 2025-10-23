@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Phone } from "@phosphor-icons/react"
 import { motion } from "framer-motion"
 import { useInView } from "@/hooks/useInView"
-import { OwlMascot, ParallaxBackground, FloatingElements } from "@/components"
+import { ParallaxBackground, FloatingElements, OwlMascot } from "@/components"
 import { useTranslation } from "@/hooks/useTranslation"
 import { Card, CardContent } from "@/components/ui/card"
 
@@ -91,42 +91,23 @@ export default function CTA({ onContactClick }: CTAProps) {
         <div className="absolute bottom-1/3 right-1/3 w-16 h-16 border border-accent/40 -rotate-30"></div>
       </div>
       
-      {/* Enhanced decorative owls */}
       <div className="absolute inset-0 pointer-events-none hidden lg:block">
         <motion.div
-          className="absolute top-16 left-1/4 opacity-8"
+          className="absolute top-16 left-1/4 h-24 w-24 rounded-full bg-primary/15"
           animate={{
-            rotate: [0, 15, -15, 0],
-            y: [-8, 8, -8],
-            scale: [1, 1.1, 0.9, 1]
+            scale: [1, 1.1, 0.95, 1],
+            opacity: [0.4, 0.6, 0.4]
           }}
-          transition={{
-            duration: 5,
-            repeat: Infinity,
-            ease: "easeInOut"
-          }}
-        >
-          <OwlMascot variant="analyst" size="sm" animated={false} />
-        </motion.div>
-        
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        />
         <motion.div
-          className="absolute bottom-20 right-1/4 opacity-8"
+          className="absolute bottom-20 right-1/4 h-28 w-28 rounded-full bg-accent/15"
           animate={{
-            rotate: [0, -12, 12, 0],
-            y: [5, -5, 5],
-            x: [-3, 3, -3]
+            scale: [1, 1.05, 0.98, 1],
+            opacity: [0.3, 0.55, 0.3]
           }}
-          transition={{
-            duration: 6,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 2
-          }}
-        >
-          <OwlMascot variant="party" size="sm" animated={true} />
-        </motion.div>
-        
-        {/* Additional floating elements */}
+          transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+        />
         <motion.div
           className="absolute top-1/3 right-1/5 w-8 h-10 bg-white/5 border border-primary/20 rounded-md"
           animate={{
@@ -141,6 +122,22 @@ export default function CTA({ onContactClick }: CTAProps) {
             delay: 1.5
           }}
         />
+        <motion.div
+          className="absolute top-12 right-24"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 0.8, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.8 }}
+        >
+          <OwlMascot size="sm" animated showDocuments className="opacity-80 drop-shadow-lg" />
+        </motion.div>
+        <motion.div
+          className="absolute bottom-16 left-20"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 0.7, scale: 1 }}
+          transition={{ duration: 0.8, delay: 1.2 }}
+        >
+          <OwlMascot size="sm" animated showDocuments className="opacity-70 drop-shadow-lg" />
+        </motion.div>
       </div>
 
       <div className="container mx-auto px-4 relative z-10">

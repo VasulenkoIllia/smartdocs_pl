@@ -89,6 +89,18 @@ export default function ScrollToTop() {
     }
   }
 
+  const arrowAnimation = isScrolling
+    ? { y: [-4, -14, -4], opacity: 1 }
+    : isHovered
+    ? { y: [-2, -10, -2], opacity: 1 }
+    : { y: [0, -8, 0], opacity: 1 }
+
+  const arrowTransition = {
+    duration: isScrolling ? 0.5 : 1.2,
+    repeat: Infinity,
+    ease: "easeInOut"
+  }
+
   return (
     <AnimatePresence>
       {isVisible && (
@@ -114,50 +126,43 @@ export default function ScrollToTop() {
           disabled={isScrolling}
         >
           <div className="relative flex items-center justify-center">
-            <motion.div 
-              className="relative"
+            <motion.div
+              className="relative flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 shadow-inner"
               animate={
-                isScrolling ? {
-                  y: [0, -20, -40, -60, -80],
-                  scale: [1, 1.2, 1.1, 1.3, 1],
-                  transition: {
-                    duration: 1.2,
-                    ease: "easeOut",
-                    times: [0, 0.25, 0.5, 0.75, 1]
-                  }
-                } : isHovered ? {
-                  scale: 1.1,
-                  y: [-2, -8, -2],
-                  transition: { duration: 0.6, ease: "easeOut" }
-                } : {}
+                isScrolling
+                  ? {
+                      scale: [1, 1.15, 1],
+                      transition: {
+                        duration: 0.8,
+                        repeat: Infinity,
+                        ease: "easeInOut"
+                      }
+                    }
+                  : isHovered
+                  ? {
+                      scale: [1, 1.05, 1],
+                      transition: { duration: 0.6, ease: "easeOut" }
+                    }
+                  : {}
               }
             >
-              <OwlMascot size="sm" animated={true} />
+              <OwlMascot size="xs" animated />
+              <motion.svg
+                className="pointer-events-none absolute -top-1 h-5 w-5 text-primary"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ opacity: 0, y: 6 }}
+                animate={arrowAnimation}
+                transition={arrowTransition}
+                aria-hidden="true"
+              >
+                <path d="M12 5l-6 6h4v6h4v-6h4l-6-6z" fill="currentColor" stroke="none" />
+              </motion.svg>
             </motion.div>
-
-            {/* Animated arrow pointing up */}
-            <AnimatePresence>
-              {isHovered && !isScrolling && (
-                <motion.div
-                  className="absolute -top-8 left-1/2 transform -translate-x-1/2 
-                             text-primary text-lg font-bold pointer-events-none"
-                  initial={{ opacity: 0, y: 10, scale: 0 }}
-                  animate={{
-                    opacity: [0, 1, 0],
-                    y: [10, -5, -15],
-                    scale: [0, 1.2, 1]
-                  }}
-                  exit={{ opacity: 0, scale: 0 }}
-                  transition={{
-                    duration: 1.5,
-                    repeat: Infinity,
-                    ease: "easeOut"
-                  }}
-                >
-                  ↑
-                </motion.div>
-              )}
-            </AnimatePresence>
           </div>
         </motion.button>
       )}
